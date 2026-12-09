@@ -22,8 +22,8 @@ COV = **Covenant**, vault warisan post-quantum. KONSEP di prompt kosong, jadi gw
 ## Hasil test (dijalankan ulang dari `forge clean`)
 ```
 forge build  → Compiler run successful (cuma warning lint)
-forge test   → Ran 6 test suites: 91 tests passed, 0 failed, 0 skipped
-               Covenant 55 · Factory 9 · E2E real ML-DSA 8 · Verifier (NIST ACVP etc.) 16 · Invariant 1 suite/6 invariants · Deploy 2
+forge test   → Ran 6 test suites: 92 tests passed, 0 failed, 0 skipped
+               Covenant 56 · Factory 9 · E2E real ML-DSA 8 · Verifier (NIST ACVP etc.) 16 · Invariant 1 suite/6 invariants · Deploy 2
 node --test  → tests 22, pass 22, fail 0
 smoke anvil  → deploy + create + ping + transfer + 30 hari diam + klaim + open + claim: semua ✓
 fixtures     → deterministik (generate ulang, file nggak berubah)
@@ -33,9 +33,9 @@ fixtures     → deterministik (generate ulang, file nggak berubah)
 ## Gas penting
 | | Tx gas |
 |---|---|
-| `create` key baru (termasuk registrasi ML-DSA) | 15,318,307 (91% dari cap 16.77M) |
-| `create` key yang udah terdaftar | 1,466,930 |
-| aksi owner (`execute`, signature ML-DSA asli) | 3,813,648 |
+| `create` key baru (termasuk registrasi ML-DSA) | 15,325,022 (91% dari cap 16.77M) |
+| `create` key yang udah terdaftar | 1,473,645 |
+| aksi owner (`execute`, signature ML-DSA asli) | 3,813,645 |
 | `startClaim` | ~51k |
 | `claim` | ~45k–131k |
 
@@ -46,8 +46,8 @@ fixtures     → deterministik (generate ulang, file nggak berubah)
 
 ## Yang belum dikerjakan
 - Frontend/desain (sesuai rencana, nyusul). Daftar layar yang dibutuhin ada di `docs/API.md`.
-- Slither (nggak ada Python di laptop). Sebagai gantinya dijalankan `forge lint`, hasilnya di `docs/AUDIT.md`.
-- Audit independen.
+- ~~Slither~~ udah dijalanin tanggal 2026-12-09, dan nggak ada temuan yang beneran bug. Review kedua dari AI juga udah: hasilnya 2 Low + 5 Info, 2 di antaranya udah dibenerin (lihat D17). Detailnya ada di `docs/AUDIT.md`.
+- Audit independen dari manusia/firma profesional. Ini masih **belum** dilakukan.
 - Notifikasi/pengingat ping buat owner. Itu kerjaan app atau bot, bukan kontrak.
 
 ## Fungsi SDK buat desain

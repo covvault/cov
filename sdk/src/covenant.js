@@ -28,7 +28,8 @@ export function encodeParams(kind, f = {}) {
 }
 
 /** The same checks the contract makes, so the app can show an error before signing. */
-export function validateHeirs(heirs, bps) {
+/** Throws on heirs the contract would reject. Pass `covenant` (the vault address) to also reject the vault itself. */
+export function validateHeirs(heirs, bps, covenant) {
   if (!Array.isArray(heirs) || !Array.isArray(bps)) throw new TypeError('heirs and bps must be arrays');
   if (heirs.length === 0 || heirs.length > LIMITS.maxHeirs) throw new RangeError('1 to 8 heirs');
   if (heirs.length !== bps.length) throw new RangeError('one share per heir');
@@ -37,6 +38,7 @@ export function validateHeirs(heirs, bps) {
   heirs.forEach((h, i) => {
     const k = String(h).toLowerCase();
     if (/^0x0{40}$/.test(k)) throw new RangeError('heir cannot be the zero address');
+    if (covenant && k === String(covenant).toLowerCase()) throw new RangeError('heir cannot be the vault itself');
     if (seen.has(k)) throw new RangeError('duplicate heir');
     seen.add(k);
     if (!Number.isInteger(bps[i]) || bps[i] <= 0 || bps[i] > 10_000) throw new RangeError('each share must be 1-10000 bps');
@@ -64,6 +66,7 @@ export function actionDigest({ chainId, covenant, nonce, validUntil, kind, param
 
 /** Builds, signs and encodes an owner action. Returns calldata for Covenant.execute plus the pieces. */
 export function signAction({ sk, pk, chainId, covenant, nonce, validUntil, kind, fields }) {
+  if (kind === KIND.SetHeirs) validateHeirs(fields?.heirs, fields?.bps, covenant);
   const params = encodeParams(kind, fields);
   const digest = actionDigest({ chainId, covenant, nonce, validUntil, kind, params });
   const sig = signDigest(sk, digest);

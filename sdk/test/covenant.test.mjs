@@ -48,6 +48,8 @@ test('heir validation mirrors the contract', () => {
   assert.throws(() => validateHeirs([A, A], [5000, 5000]), /duplicate/);
   assert.throws(() => validateHeirs([A, '0x' + A.slice(2).toUpperCase()], [5000, 5000]), /duplicate/, 'case-insensitive');
   assert.throws(() => validateHeirs(['0x' + '0'.repeat(40), B], [5000, 5000]), /zero/);
+  assert.throws(() => validateHeirs([A, B], [5000, 5000], A.toUpperCase().replace('0X', '0x')), /vault itself/, 'the vault cannot be its own heir');
+  validateHeirs([A, B], [5000, 5000], '0x' + 'c'.repeat(40));
   assert.throws(() => validateHeirs([A, B], [5000, 4999]), /sum/);
   assert.throws(() => validateHeirs([A, B], [10000, 0]), /1-10000/);
   assert.throws(() => validateHeirs([A], [5000, 5000]), /one share/);

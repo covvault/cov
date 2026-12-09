@@ -49,7 +49,7 @@ PLAN.md  the three concepts and the spec · DECISIONS.md  every judgment call ·
 # contracts
 cd chain
 forge install foundry-rs/forge-std --no-git   # once (lib/ is gitignored)
-forge test                                     # 91 tests
+forge test                                     # 92 tests
 
 # SDK
 cd sdk && node --test test/                    # 22 tests

@@ -20,13 +20,14 @@ import {SafeTransfer} from "./libraries/SafeTransfer.sol";
 ///   0 Ping           ()                                   proof of life only
 ///   1 TransferETH    (address to, uint256 amount)
 ///   2 TransferERC20  (address token, address to, uint256 amount)
-///   3 SetHeirs       (address[] heirs, uint16[] bps)       1-8 heirs, unique, non-zero, bps > 0, sum 10,000
+///   3 SetHeirs       (address[] heirs, uint16[] bps)       1-8 heirs, unique, non-zero, not the vault, bps > 0, sum 10,000
 ///   4 SetPeriods     (uint64 inactivity, uint64 grace)     30-3,650 days; 2-90 days
 ///   5 RotateKey      (bytes32 newKeyHash)                  the new key must be registered at the verifier
 ///
 /// Claims use PaymentSplitter math: an heir's due for a token is (balance + totalReleased) * bps / 10,000 minus what it
 /// already received, so funds that arrive after the vault opens are split too, and a heir whose wallet rejects a
-/// transfer blocks nobody but itself. Fee-on-transfer and rebasing tokens are not supported for claims.
+/// transfer blocks nobody but itself. Fee-on-transfer, rebasing and two-address tokens (one balance behind two
+/// contract addresses) are not supported for claims.
 contract Covenant {
     using SafeTransfer for address;
 
@@ -104,6 +105,7 @@ contract Covenant {
     error NotOpen();
     error NothingToClaim();
     error Reentrancy();
+    error InvalidRecipient();
 
     modifier nonReentrant() {
         if (_locked) revert Reentrancy();
@@ -203,7 +205,8 @@ contract Covenant {
         for (uint256 i = 0; i < len; i++) {
             address h = heirs_[i];
             uint16 b = bps_[i];
-            if (h == address(0) || b == 0 || shareOf[h] != 0) revert InvalidHeirs();
+            // The vault itself can never call claim(): its share would be stranded for good.
+            if (h == address(0) || h == address(this) || b == 0 || shareOf[h] != 0) revert InvalidHeirs();
             shareOf[h] = b;
             sum += b;
         }
@@ -236,6 +239,8 @@ contract Covenant {
         uint16 s = shareOf[msg.sender];
         if (s == 0) revert NotHeir();
         if (to == address(0)) revert ZeroAddress();
+        // Paying the vault would only re-split the caller's share among everyone.
+        if (to == address(this)) revert InvalidRecipient();
         amount = _due(token, msg.sender, s);
         if (amount == 0) revert NothingToClaim();
         released[token][msg.sender] += amount;

@@ -175,6 +175,9 @@ contract CovenantTest is CovenantBase {
             nb[i] = i == 0 ? 2000 : 1000;
         }
         _expectInvalidHeirs(nine, nb);
+        // the vault itself can never call claim(), so its share would be stranded for good
+        (a[0], a[1], b[0], b[1]) = (address(cov), h1, 5000, 5000);
+        _expectInvalidHeirs(a, b);
     }
 
     function _expectInvalidHeirs(address[] memory a, uint16[] memory b) internal {
@@ -526,6 +529,13 @@ contract CovenantTest is CovenantBase {
         vm.prank(h1);
         vm.expectRevert(Covenant.ZeroAddress.selector);
         cov.claim(address(0), address(0));
+    }
+
+    function test_claimToVaultRejected() public {
+        _open(h1);
+        vm.prank(h1);
+        vm.expectRevert(Covenant.InvalidRecipient.selector);
+        cov.claim(address(0), address(cov));
     }
 
     function test_pendingIsZeroBeforeOpen() public view {

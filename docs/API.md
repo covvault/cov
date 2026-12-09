@@ -28,6 +28,7 @@ const { data } = signAction({
   kind: KIND.TransferETH, fields: { to: '0x…', amount: 10n ** 17n },
 });
 // send `data` to the covenant address from any wallet (or a relayer); value 0
+// Keep validUntil short and sign one action at a time: an unused signature can be submitted by anyone until it expires.
 ```
 
 | `KIND` | `fields` |
@@ -47,7 +48,7 @@ const { data } = signAction({
 | `encodeStartClaim()` | Heir: start a claim. About 50k gas. |
 | `encodeClaim(token, to)` | Heir: claim to `to`. Use `ETH` (the zero address) for ETH. |
 | `encodeRegister(pk)` | Verifier: register a key (needed before `RotateKey`). |
-| `validateHeirs(heirs, bps)`, `validatePeriods(i, g)` | Throw the same errors the contract would. Call them in forms before signing. |
+| `validateHeirs(heirs, bps, covenant?)`, `validatePeriods(i, g)` | Throw the same errors the contract would. Call them in forms before signing. Pass `covenant` (or the predicted address before `create`) to reject the vault as its own heir; `signAction` does that for `SetHeirs` on its own. |
 | `actionDigest({...})`, `encodeParams(kind, fields)`, `encodeExecute(...)` | Low level |
 | `KIND`, `STATE` (`['Active','Claiming','Open']`), `ETH`, `DAY`, `LIMITS` | constants |
 
@@ -69,8 +70,9 @@ These are the states the app has to show, all available from `readCovenant`.
 - **Active:** time left until `claimableAt`, with a "Ping now" button, heirs and shares, balance.
 - **Claiming:** a red banner with a countdown to `opensAt`. The owner sees "Cancel (ping)". Heirs see "waiting".
 - **Open:** heirs see `pending()` per token and a "Claim to…" button. The owner sees that the vault is final.
-- **Create flow:** generate a seed, force a backup, pick heirs, shares and periods, show the predicted address, send `create` with a 16M gas limit, then fund.
+- **Create flow:** generate a seed, force a backup, pick heirs, shares and periods, show the predicted address, send `create` with a 16M gas limit, then fund. If `create` reverts with `DeployFailed` but code exists at the predicted address, treat it as created (someone deployed the identical vault first).
+- **Every screen:** only show a vault if `factory.isCovenant(address)` is true. Offer claims only for known tokens (see THREAT-MODEL.md, tokens with two addresses).
 
 ## Errors (revert reasons)
 
-`KeyNotRegistered`, `InvalidHeirs`, `InvalidPeriods`, `VaultOpen`, `Expired`, `WrongKey`, `BadSignature`, `UnknownKind`, `ZeroAddress`, `TransferFailed`, `NotHeir`, `NotInactive`, `ClaimAlreadyStarted`, `NotOpen`, `NothingToClaim`, `Reentrancy`. The factory adds `DeployFailed`, which means the same parameters were already used or the parameters are invalid.
+`KeyNotRegistered`, `InvalidHeirs`, `InvalidPeriods`, `VaultOpen`, `Expired`, `WrongKey`, `BadSignature`, `UnknownKind`, `ZeroAddress`, `TransferFailed`, `NotHeir`, `NotInactive`, `ClaimAlreadyStarted`, `NotOpen`, `NothingToClaim`, `InvalidRecipient` (claim to the vault itself), `Reentrancy`. The factory adds `DeployFailed`, which means the same parameters were already used or the parameters are invalid.

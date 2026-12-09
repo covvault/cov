@@ -33,6 +33,11 @@ What COV protects against, what it does not, and why. "Owner key" means the owne
 | **Heir keys stolen** | A thief with an heir key can start a claim (the owner can cancel it) and, after the vault opens, take that heir's share. |
 | **Miner/validator timestamp drift** | Seconds of drift do not matter against periods of days. |
 | **Fee-on-transfer or rebasing tokens** | Splitting assumes balances change only through transfers. Such tokens may leave dust or get stuck (DECISIONS.md D9). |
+| **Tokens with two addresses** (one balance reachable through two contracts, e.g. legacy TUSD/SNX) | Claims are counted per token address, so an heir could claim once through each address and take more than its share (independent review L-1, proven with a test). Not supported: do not hold such tokens in a vault. The app should only offer claims for a known token list. |
+| **Pre-signed actions** | Anyone holding an unused signed action can submit it before `validUntil`. Every action cancels a claim, so a stack of pre-signed pings for future nonces could postpone inheritance after the owner dies (review I-2). The app signs one action at a time with a short `validUntil` (about 1 hour) and never hands out signatures in advance. |
+| **Rotating back to an old key** | If the owner rotates A → B → A, any A-signed actions made earlier for nonces that have not been used yet become valid again (review I-3). Never rotate back to an old key; use a fresh one. |
+| **Front-running `create`** | Someone can copy your exact parameters and deploy the identical vault first. Your transaction then reverts with `DeployFailed` and only the gas is lost (review I-4). The app treats "already deployed at the predicted address" as success. |
+| **Look-alike vaults** | Anyone can deploy a `Covenant` directly with a fake verifier (review I-5). The app only shows vaults where `factory.isCovenant(address)` is true. |
 | **Gas price of creation** | Registering a new ML-DSA key costs about 15.3M gas. It is cheap on L2s and expensive on Ethereum L1. |
 | **Verifier bugs** | COV trusts the vendored ML-DSA verifier, which is tested against NIST ACVP vectors and malformed-signature cases. It is shared with Vex and has not been independently audited. |
 | **Chain without the Prague EVM** | Compiled for `evm_version = prague`. Check the target chain first. |
