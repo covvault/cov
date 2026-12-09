@@ -16,7 +16,7 @@ import {GasMeter, TxGas} from "./utils/TxGas.sol";
 ///                                     verifyWithContext over the same precomputed blob that `verify` reads).
 ///   test/vectors/mldsa65-digest.json  Pure ML-DSA-65, empty context, 32-byte digest, from an independent implementation
 ///                                     (OpenSSL via Node), through `verify` itself.
-/// Both files: scripts/make-mldsa-vectors.mjs.
+/// Both files: scripts/make-mldsa-vectors.mjs in the Vex repo (chain/scripts).
 ///
 /// Gas: forge runs with isolate = true, so a gasleft() delta around a call made directly from the test body is the gas
 /// of a whole transaction (it includes the 21,000 base cost and calldata, or the EIP-7623 calldata floor). To get
@@ -24,7 +24,7 @@ import {GasMeter, TxGas} from "./utils/TxGas.sol";
 /// nested call used (it includes the CALL itself, so it over-states slightly), and "tx" = 21,000 + the larger of
 /// (calldata gas + exec) and the EIP-7623 calldata floor; calldata gas is 4 per zero byte and 16 per non-zero byte.
 /// The cap tests give the nested call exactly (cap - 21,000 - calldata gas). GasMeter, _calldataGas and _txGas live in
-/// test/utils/TxGas.sol (shared with VexV2.t.sol).
+/// test/utils/TxGas.sol (shared with CovenantE2E.t.sol).
 contract MlDsa65VerifierTest is Test, TxGas {
     uint256 constant PK_BYTES = 1952;
     uint256 constant SIG_BYTES = 3309;
@@ -250,17 +250,18 @@ contract MlDsa65VerifierTest is Test, TxGas {
     function _noop(bytes memory) internal pure {}
 
     // ── Context ──────────────────────────────────────────────────────────────
-    /// @dev A VexV2 main-key signature (context "VEX_V2", from scripts/make-v2-fixtures.mjs) verifies only with that
-    /// context; any other context, the empty one included, and a context over 255 bytes give false.
+    /// @dev A COV owner signature (context "COV_V1", from sdk/scripts/make-fixtures.mjs) verifies only with that
+    /// context; any other context, the empty one and Vex's "VEX_V2" included, and a context over 255 bytes give false.
     function test_contextBindsSignature() public {
-        string memory j = vm.readFile("test/vectors/v2-fixtures.json");
-        bytes memory pk = vm.parseJsonBytes(j, ".keys.main.pk");
-        bytes32 d = vm.parseJsonBytes32(j, ".cases.eth_transfer.digest");
-        bytes memory s = vm.parseJsonBytes(j, ".cases.eth_transfer.sig");
-        _registerCapped(pk, "fixture main key");
-        assertTrue(v.verifyWithContext(pk, "VEX_V2", d, s));
+        string memory j = vm.readFile("test/vectors/cov-fixtures.json");
+        bytes memory pk = vm.parseJsonBytes(j, ".keys.owner.pk");
+        bytes32 d = vm.parseJsonBytes32(j, ".cases.ping.digest");
+        bytes memory s = vm.parseJsonBytes(j, ".cases.ping.sig");
+        _registerCapped(pk, "fixture owner key");
+        assertTrue(v.verifyWithContext(pk, "COV_V1", d, s));
         assertFalse(v.verify(pk, d, s), "empty context");
-        assertFalse(v.verifyWithContext(pk, "VEX_V3", d, s), "other context");
+        assertFalse(v.verifyWithContext(pk, "VEX_V2", d, s), "Vex context");
+        assertFalse(v.verifyWithContext(pk, "COV_V2", d, s), "other context");
         assertFalse(v.verifyWithContext(pk, "", d, s), "empty context, explicitly");
         assertFalse(v.verifyWithContext(pk, new bytes(256), d, s), "context over 255 bytes");
     }
