@@ -40,3 +40,9 @@ Each entry gives the decision, the reason, and the alternatives. ⚠️ marks an
 - `CovenantE2E.t.sol` uses the real verifier with signatures precomputed by `sdk/scripts/make-fixtures.mjs`. That also proves the SDK's digest equals the contract's.
 
 **D13 Factory deploys with a plain `new` (nonce-based address), like Vex.** The same factory address on every chain needs the same deployer nonce. The deterministic CREATE2 deployer is not guaranteed on Robinhood Chain.
+
+**D14 `forge lint` instead of Slither.** Slither and Python are not installed, and installing a Python toolchain was out of scope. `forge lint` runs a comparable detector set. Findings and verdicts are in docs/AUDIT.md. Slither should still be run before mainnet.
+
+**D15 Test order (honesty note).** The contracts were written test-first: the tests failed to compile, then the contracts made them pass, and a mutation check confirmed the tests catch bugs. The SDK was written before its node tests. For the SDK the failing-first check was the Solidity E2E test, which only passes if the SDK's digest equals the contract's, and the node tests came after.
+
+**D16 Gas: creation with a new key takes about 15.3M gas (91% of the EIP-7825 per-transaction cap).** Almost all of it is ML-DSA key registration, which is the same in Vex. It fits, but with little margin. If a chain lowers its cap, register the key in its own transaction first (`verifier.register(pk)`); then `create` is about 1.5M.
