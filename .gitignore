@@ -1,0 +1,13 @@
+# secrets: never commit
+.env
+.env.*
+!.env.example
+*.key
+# build output
+chain/out/
+chain/cache/
+chain/broadcast/
+chain/lib/
+node_modules/
+# local
+chain/deployments/31337.json

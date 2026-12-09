@@ -1,0 +1,1 @@
+{"name":"cov-sdk","version":"0.1.0","private":true,"type":"module","description":"COV client: ML-DSA-65 keys, action digests, signatures, calldata, reads. No dependencies (noble vendored).","scripts":{"test":"node --test test/"}}

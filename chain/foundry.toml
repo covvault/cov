@@ -1,0 +1,32 @@
+[profile.default]
+src = "src"
+test = "test"
+script = "script"
+out = "out"
+libs = ["lib"]
+solc = "0.8.37"
+evm_version = "prague" # explicit, like Vex: forge's default follows the compiler; target chains run prague
+optimizer = true
+optimizer_runs = 1000000
+isolate = true
+fs_permissions = [{ access = "read", path = "./test/vectors" }, { access = "read-write", path = "./deployments" }, { access = "read", path = "./out" }]
+
+# The vendored ML-DSA verifier (src/vendor/mldsa, see its VERSION) is built as upstream builds it: via_ir,
+# optimizer_runs 200, exactly as in Vex. Everything else keeps the default profile above.
+additional_compiler_profiles = [{ name = "mldsa", via_ir = true, optimizer_runs = 200 }]
+compilation_restrictions = [
+    { paths = "src/vendor/mldsa/**", via_ir = true, optimizer_runs = 200 },
+    { paths = "src/verifiers/MlDsa65Verifier.sol", via_ir = true, optimizer_runs = 200 },
+]
+
+[fuzz]
+runs = 1000
+
+[invariant]
+runs = 128
+depth = 64
+fail_on_revert = false
+
+# lib/ is gitignored. Install with
+#   forge install foundry-rs/forge-std --no-git
+# forge-std: https://github.com/foundry-rs/forge-std @ 15b2df92a05d4d2f76a06653872fefb287e0e01c (same pin as Vex)
