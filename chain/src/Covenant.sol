@@ -152,8 +152,8 @@ contract Covenant {
             claimStartedAt = 0;
             emit ClaimCancelled();
         }
-        _run(kind, params);
         emit Executed(n, kind);
+        _run(kind, params);
     }
 
     /// @notice The digest the owner signs for an action at the current nonce.
@@ -199,7 +199,7 @@ contract Covenant {
         for (uint256 i = 0; i < old.length; i++) {
             delete shareOf[old[i]];
         }
-        uint256 sum;
+        uint256 sum = 0;
         for (uint256 i = 0; i < len; i++) {
             address h = heirs_[i];
             uint16 b = bps_[i];
@@ -240,12 +240,12 @@ contract Covenant {
         if (amount == 0) revert NothingToClaim();
         released[token][msg.sender] += amount;
         totalReleased[token] += amount;
+        emit Claimed(token, msg.sender, to, amount);
         if (token == address(0)) {
             _sendEth(to, amount);
         } else if (!token.safeTransfer(to, amount)) {
             revert TransferFailed();
         }
-        emit Claimed(token, msg.sender, to, amount);
     }
 
     /// @notice What `heir` could claim of `token` now (0 before the vault is open).
