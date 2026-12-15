@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; media-src https://d8j0ntlcm91z4.cloudfront.net; img-src 'self' data:; connect-src 'self' http://127.0.0.1:8545; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="COV is an inheritance vault contract you control with post-quantum signatures. It stays shut while you check in and opens for your heirs if you go silent.">
+<meta name="theme-color" content="#ebeee7">
+<title>COV · an inheritance vault with post-quantum keys</title>
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/inter-vf.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500&display=swap">
+<link rel="stylesheet" href="cov.css">
+<script type="module" src="main.js"></script>
+</head>
+<body class="lp">
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+
+<main id="main">
+
+<!-- ── Hero ─────────────────────────────────────────────────────────── -->
+<header class="vx-nav">
+  <div class="vx-nav__in">
+    <a class="vx-brand" href="#top" aria-label="COV home"><svg class="vx-mark" viewBox="-17 -17 374 424" aria-hidden="true"><path d="M227 0 340 67 227 132 122 80V310L227 258 340 323 227 390 0 260V130Z" fill="currentColor" stroke="currentColor" stroke-width="30" stroke-linejoin="round"/></svg>COV</a>
+    <nav class="vx-links" aria-label="Sections">
+      <a href="#see">How it works</a>
+      <a href="#keys">Parties</a>
+      <a href="#rules">Rules</a>
+      <a href="#proof">Proof</a>
+      <a href="app/#scan">Scan</a>
+      <a href="app/#docs">Docs</a>
+    </nav>
+    <a class="vx-app" href="app/">Launch the app</a>
+  </div>
+</header>
+
+<section class="mh" id="top">
+  <video class="mh__video" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1" disablepictureinpicture>
+    <source type="video/mp4" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260928_144832_2b6b23aa-4416-4fcb-9df4-132349c59edc.mp4">
+  </video>
+
+  <div class="mh__content">
+    <div class="mh__lead">
+      <p class="mh__eb">Post-quantum inheritance</p>
+      <h1 class="mh__title"><span>Yours while</span> <span>you're here.</span> <em>Theirs after.</em></h1>
+      <p class="mh__tagline">An on-chain vault signed with ML-DSA keys. Check in and it stays shut. Go quiet and your heirs can claim it. Your key never leaves your device.</p>
+      <div class="mh__cta"><a class="btn light" href="app/">Launch the app</a><a class="ul" href="#see">Try the demo</a></div>
+    </div>
+
+    <p class="mh__strip mh__ca" id="ca" role="note" aria-label="Contract address on Robinhood Chain"><span class="mh__k">CA</span><span class="vs-dot" id="ca-dot" aria-hidden="true"></span><span class="mh__k">Robinhood Chain</span><span class="mh__addr" id="ca-addr">coming soon</span><button class="mh__copybtn" type="button" id="ca-copy" hidden>Copy</button></p>
+    <p class="mh__strip mh__chains" role="group" aria-label="Networks"><span class="mh__k" id="live-k">Live on</span><span class="mh__c"><svg class="cm" viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5" fill="#CCFF00"/><path d="M6 15.5c1.2-4.6 3.6-8.3 8.2-11-1.7 3.2-2.4 5.6-2.6 8.4l-2.1-1.6L6 15.5z" fill="#151412"/></svg>Robinhood Chain</span>
+      <span class="mh__sep" aria-hidden="true"></span><span class="mh__k">Works on</span><span class="mh__c"><svg class="cm" viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5" fill="#627EEA"/><path d="M10 3.2 5.8 10.2 10 12.6l4.2-2.4L10 3.2zm0 10.3-4.2-2.4L10 16.8l4.2-5.7-4.2 2.4z" fill="#fff"/></svg>Ethereum</span><span class="mh__c"><svg class="cm" viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5" fill="#0052FF"/></svg>Base</span><span class="mh__c"><svg class="cm" viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5" fill="#213147"/><path d="M10 3.5 15.6 6.7v6.6L10 16.5 4.4 13.3V6.7z" fill="none" stroke="#9DCCED" stroke-width="1.3"/><path d="M8.6 12.9 10.9 7h1.2l-2.3 5.9zm2.3 0 1.6-4.1.6 1.6-1 2.5z" fill="#28A0F0"/></svg>Arbitrum</span><span class="mh__c"><svg class="cm" viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5" fill="#FF0420"/><text x="10" y="13.6" text-anchor="middle" font-family="system-ui,Arial,sans-serif" font-size="8.5" font-weight="800" font-style="italic" fill="#fff">OP</text></svg>Optimism</span><span class="mh__c"><svg class="cm" viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5" fill="#151412"/><path d="M10 4.2 12 6.2 10 8.2 8 6.2zM6.2 8 8.2 10 6.2 12 4.2 10zM13.8 8 15.8 10 13.8 12 11.8 10zM10 11.8 12 13.8 10 15.8 8 13.8zM10 8.6 11.4 10 10 11.4 8.6 10z" fill="#F0B90B"/></svg>BNB Chain</span><span class="mh__c"><svg class="cm" viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5" fill="#8247E5"/><path d="M12.6 7.6 10.9 6.6a.9.9 0 0 0-.9 0L8.3 7.6v2l-1 .6-1-.6V8.4l1-.6 1 .6V7.2l-1.2-.7a.9.9 0 0 0-.9 0L4.5 7.5a.9.9 0 0 0-.4.8v2a.9.9 0 0 0 .4.8l1.7 1a.9.9 0 0 0 .9 0l1.7-1v-2l1-.6 1 .6v1.2l-1 .6-1-.6v1.2l1.2.7a.9.9 0 0 0 .9 0l1.7-1a.9.9 0 0 0 .4-.8v-2a.9.9 0 0 0-.4-.8z" fill="#fff" transform="translate(1.6 1)"/></svg>Polygon</span></p>
+  </div>
+</section>
+
+
+<!-- ── 1. What the chain sees (live demo) ──────────────────────────── -->
+<section class="sec" id="see">
+  <div class="wrap two">
+    <div>
+      <p class="kicker"><span class="dot"></span>How it works · live demo</p>
+      <h2 class="reveal">What the contract <em>really receives.</em></h2>
+      <p class="sub">Write an action. Your browser hashes it and signs that hash with a disposable ML-DSA-65 key, the same algorithm a COV owner key uses. The vault never learns your key: it only gets the signature, and checks it on-chain before anything moves.</p>
+      <p class="fine">Demo only: nothing leaves this page, and the key is gone when you close it. A real vault signs the action bound to the vault's address, its network, its nonce and an expiry.</p>
+    </div>
+    <div class="panel demo" id="demo">
+      <div class="panel-h"><b>Your action</b><span class="tag mono" id="d-key">Making a disposable key…</span></div>
+      <div class="demo-in">
+        <label class="sr" for="d-text">Action to sign</label>
+        <input id="d-text" class="field-in mono" value="Ping: I am still here" maxlength="80" spellcheck="false">
+        <div class="pipe">
+          <div><p class="tiny">1 · keccak-256 of the action</p><p class="mono hexline" id="d-hash">—</p></div>
+          <div><p class="tiny">2 · ML-DSA-65 signature <span id="d-len"></span></p><p class="mono hexline sig" id="d-sig">—</p></div>
+          <div><p class="tiny">3 · what the vault checks</p><p class="verdict" id="d-ok">—</p></div>
+        </div>
+        <div class="row-btns">
+          <button class="btn light sm" type="button" id="d-sign">Sign it</button>
+          <button class="btn dark sm" type="button" id="d-tamper">Change one letter</button>
+        </div>
+        <p class="fine" id="d-note">Only the matching key can produce a signature that passes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 2. One kind of lock ─────────────────────────────────────────── -->
+<section class="sec knot" id="web">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="wrap center knot-in">
+    <p class="kicker c">Every wallet, every chain</p>
+    <h2 class="reveal">Countless wallets. <em>One kind of lock.</em></h2>
+    <p class="sub c">Nearly every wallet, and every inheritance plan built on one, is secured by an elliptic-curve key. A large enough quantum computer running Shor's algorithm could open any of them. A COV owner key uses ML-DSA, a lattice scheme with no known quantum attack.</p>
+    <p class="fine">Illustration. Move your cursor across it.</p>
+  </div>
+</section>
+
+<!-- ── 3. Exposure ─────────────────────────────────────────────────── -->
+<section class="sec" id="attack">
+  <div class="wrap">
+    <div class="center">
+      <p class="kicker c">Public-key exposure</p>
+      <h2 class="reveal">Each signature <em>leaves a fingerprint.</em></h2>
+      <p class="sub c">A normal wallet's address is a hash of its public key. The first transaction it signs puts that public key on-chain for anyone to read. Today that costs nothing. With Shor's algorithm, a large quantum computer could work an exposed elliptic-curve public key back into its private key, and an inheritance waits long enough for that to matter.</p>
+      <p class="sub c">The scanner in the app tells you whether an address has already revealed its key: any EVM address that has sent a transaction has.</p>
+    </div>
+    <div class="duel">
+      <div class="panel" id="duel-ecdsa">
+        <div class="panel-h"><b>Ordinary wallet</b><span class="tag mono">ECDSA · secp256k1</span><span class="tag" id="e-tag">Waiting</span></div>
+        <div class="duel-in">
+          <p class="tiny">Public key, visible after the first transaction</p>
+          <p class="mono hexline" id="e-pub">04 8a1f 33c0 9e27 b4d1 0c6f 72aa 5e19 d803 41bf 6c2e 97a0 1d5b e8f4 3a60 c71e …</p>
+          <p class="tiny">Private key, recovered</p>
+          <p class="mono hexline" id="e-priv">···· ···· ···· ···· ···· ···· ···· ····</p>
+          <div class="bar"><span id="e-bar"></span></div>
+        </div>
+      </div>
+      <div class="panel" id="duel-mldsa">
+        <div class="panel-h"><b>COV vault</b><span class="tag mono">ML-DSA-65</span><span class="tag" id="m-tag">Waiting</span></div>
+        <div class="duel-in">
+          <p class="tiny">Public key (1,952 bytes) and a real signature from this page</p>
+          <p class="mono hexline" id="m-sig">—</p>
+          <p class="tiny">Private key, recovered</p>
+          <p class="mono hexline" id="m-priv">no known quantum shortcut</p>
+          <div class="bar ok"><span id="m-bar"></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="cta">
+      <button class="btn light" type="button" id="attack-run">Run the attack</button>
+      <a class="ul" href="app/#scan">Check an address</a>
+    </div>
+    <p class="fine c-text">Illustration. Left: what Shor's algorithm would do to an exposed key, sped up. Right: a real ML-DSA-65 signature made in your browser. The scanner lives in the app: to read an address's history it sends that address to public RPC endpoints, and it changes nothing.</p>
+  </div>
+</section>
+
+<!-- ── 4. Roles ────────────────────────────────────────────────────── -->
+<section class="sec" id="keys">
+  <div class="wrap">
+    <p class="kicker">One vault, three parties</p>
+    <h2 class="reveal">One key rules while you're here. <em>Three rules take over after.</em></h2>
+    <div class="prods">
+      <a class="prod card" href="app/#create"><span class="num mono">01</span><div><h3>Owner key <span class="tag mono">ML-DSA-65</span></h3><p>Signs every action: check-ins, transfers, changes of heirs or periods, and key rotation. ML-DSA-65 is NIST's FIPS 204 standard, built to withstand quantum attacks. Built to, not proven to.</p></div><span class="art a-sign" aria-hidden="true"><i></i><i></i><i></i></span><span class="go">Open it</span></a>
+      <a class="prod card" href="app/#claim"><span class="num mono">02</span><div><h3>Heirs <span class="tag mono">1 to 8</span></h3><p>Ordinary wallets of the people you choose, each with a fixed share. They can start a claim once you have been silent too long, and take their share once the vault opens. Before that, they can move nothing.</p></div><span class="art a-heirs" aria-hidden="true"><i></i><i></i><i></i></span><span class="go">Open it</span></a>
+      <a class="prod card" href="app/#docs"><span class="num mono">03</span><div><h3>Anyone <span class="tag mono">relayer</span></h3><p>Any wallet can submit a signed owner action and pay its gas. It cannot change a single byte of it: the signature covers the vault, the network, the nonce and an expiry.</p></div><span class="art a-relay" aria-hidden="true"><i></i></span><span class="go">Open it</span></a>
+    </div>
+    <p class="prods-note" id="rules">Fixed rules. Written into the contract when you create the vault, enforced by code, and only changeable by the owner key while the vault is not open.</p>
+    <div class="prods">
+      <a class="prod card" href="app/#ping"><span class="num mono">04</span><div><h3>Inactivity clock <span class="tag mono">30 d – 10 y</span></h3><p>Every owner action resets it. If it runs out, any heir may start a claim. Nothing moves at that point.</p></div><span class="art a-clock" aria-hidden="true"><i></i></span><span class="go">Open it</span></a>
+      <a class="prod card" href="app/#ping"><span class="num mono">05</span><div><h3>Grace window <span class="tag mono">2 – 90 d</span></h3><p>After a claim starts, one action from the owner key cancels it and restarts the clock. When grace ends, the vault opens for good.</p></div><span class="art a-grace" aria-hidden="true"><i></i></span><span class="go">Open it</span></a>
+      <a class="prod card" href="app/#claim"><span class="num mono">06</span><div><h3>Pull claims <span class="tag mono">per heir</span></h3><p>Each heir withdraws its own share of ETH and of any token, to any address it picks. A heir with a broken wallet blocks no one else.</p></div><span class="art a-pull" aria-hidden="true"><i></i><i></i><i></i></span><span class="go">Open it</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ── 5. Proof ────────────────────────────────────────────────────── -->
+<section class="sec" id="proof" aria-label="Networks and contracts">
+  <div class="wrap">
+    <div class="facts">
+      <div><b class="mono" data-count="3309">0</b><span>bytes in each ML-DSA-65 signature the vault verifies</span></div>
+      <div><b class="mono" data-count="3.8" data-suffix="M">0</b><span>approx. gas per owner action, measured on a local EVM</span></div>
+      <div><b class="mono" data-count="30" data-suffix=" d">0</b><span>shortest silence before any heir may start a claim</span></div>
+      <div><b class="mono">FIPS 204</b><span>the NIST standard behind the owner key's signatures</span></div>
+    </div>
+    <div class="nets-list">
+      <p class="mono nets-k">Networks</p>
+      <ul>
+        <li><span>Robinhood Chain · Ethereum · Base · Arbitrum One · Optimism · BNB Chain · Polygon</span><span class="mono">coming soon</span></li>
+        <li><span>Local devnet (anvil)</span><span class="mono">devnet · factory 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512</span></li>
+      </ul>
+    </div>
+    <div class="contracts">
+      <p class="facts-f"><span class="mono">Contracts</span><a class="ul" href="app/#docs">Gas figures and code hashes</a></p>
+      <dl>
+        <div><dt class="mono">ML-DSA-65 verifier · shared, no admin</dt><dd><span class="mono" id="c-verifier">0x1Cebe732cDD9349A269ed90F22E0e03Fc6D79AdF</span><button class="copy" type="button" data-copy="c-verifier">Copy</button></dd></div>
+        <div><dt class="mono">COV factory · Robinhood Chain</dt><dd><span class="mono" id="c-factory">coming soon</span><button class="copy" type="button" data-copy="c-factory" hidden>Copy</button></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="quote wrap"><p>“A key a quantum computer can read <em>is no key at all.</em>”</p><span class="mono">Keys made now are meant to still hold when that day comes.</span></section>
+
+<!-- ── 6. Compare ──────────────────────────────────────────────────── -->
+<section class="sec" id="compare">
+  <div class="wrap">
+    <p class="kicker">The difference</p>
+    <h2 class="reveal">Not a better will, <em>a different kind of key.</em></h2>
+    <div class="table-wrap card">
+      <table class="cmp">
+        <thead><tr><th scope="col">Feature</th><th scope="col">Plain wallet (EOA)</th><th scope="col">Multisig</th><th scope="col">COV</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Signature scheme</th><td>ECDSA</td><td>ECDSA, several signers</td><td>ML-DSA-65 owner key</td></tr>
+          <tr><th scope="row">Resists quantum attacks on signatures</th><td>No</td><td>No</td><td>Built for it, not a guarantee</td></tr>
+          <tr><th scope="row">If the owner is gone for good</th><td>Lost, unless someone has the seed</td><td>The other signers can still move it</td><td>Heirs claim after silence plus grace</td></tr>
+          <tr><th scope="row">Fixed shares for heirs</th><td>No</td><td>Not by default</td><td>1 to 8 heirs, shares set in the contract</td></tr>
+          <tr><th scope="row">Admin or upgrade key</th><td>None</td><td>The signers decide</td><td>None</td></tr>
+          <tr><th scope="row">Gas per owner action</th><td>Low</td><td>Moderate</td><td>High: about 3.8M gas</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ── 7. Uses ─────────────────────────────────────────────────────── -->
+<section class="sec" id="uses">
+  <div class="wrap">
+    <p class="kicker">Made for</p>
+    <h2 class="reveal">Money that should <em>outlast its owner.</em></h2>
+    <div class="cards3">
+      <article class="card"><p class="mono k">A</p><h3>Long-term holdings</h3><p>Funds you rarely touch, held behind a post-quantum owner key, with a long silence period so a missed month never matters.</p></article>
+      <article class="card"><p class="mono k">B</p><h3>Families</h3><p>A partner, children, a sibling, each with a share you set. Nobody holds anything today, and the grace window gives you time to cancel a claim you did not expect.</p></article>
+      <article class="card"><p class="mono k">C</p><h3>Founders and small teams</h3><p>A treasury that one person signs for. If that person is gone for good, the team's wallets receive it on a schedule written in code, not in an email.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band wrap"><h3>Launching on <em>Robinhood Chain.</em></h3><div class="cta"><a class="btn light" href="app/">Launch the app</a><a class="ul" href="app/#docs">Read the guide</a></div></section>
+</main>
+
+<footer class="footer">
+  <video class="footer__video" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1" disablepictureinpicture>
+    <source type="video/mp4" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260928_144832_2b6b23aa-4416-4fcb-9df4-132349c59edc.mp4">
+  </video>
+
+  <div class="footer__content">
+    <svg class="footer__mark" viewBox="-17 -17 374 424" role="img" aria-label="COV logo"><path d="M227 0 340 67 227 132 122 80V310L227 258 340 323 227 390 0 260V130Z" fill="currentColor" stroke="currentColor" stroke-width="30" stroke-linejoin="round"/></svg>
+
+    <p class="footer__brand"><a href="#top" aria-label="COV home">cov</a></p>
+
+    <p class="footer__tagline">An inheritance vault with post-quantum keys. No token, no admin, no fee.</p>
+
+    <nav class="footer__nav" aria-label="Footer">
+      <ul>
+        <li><a href="#see">How it works</a></li>
+        <li><a href="#keys">Parties</a></li>
+        <li><a href="#rules">Rules</a></li>
+        <li><a href="#proof">Proof</a></li>
+        <li><a href="#compare">Compare</a></li>
+        <li><a href="app/#scan">Scan</a></li>
+        <li><a href="app/#docs">Docs</a></li>
+        <li><a href="app/">Launch the app</a></li>
+      </ul>
+    </nav>
+
+    <p class="footer__copy">© <span id="year">2026</span> COV. Not audited, so keep amounts small. Your kit file and its password are the only way to act as the owner.</p>
+  </div>
+</footer>
+</body>
+</html>

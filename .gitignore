@@ -11,3 +11,6 @@ chain/lib/
 node_modules/
 # local
 chain/deployments/31337.json
+.playwright-mcp/
+chain/deployments/31337-demo.json
+dist/

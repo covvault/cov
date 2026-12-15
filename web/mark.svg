@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-42 -17 424 424">
+  <!-- COV mark: an isometric "C". Ink on light tabs, paper on dark ones. -->
+  <style>path{fill:#2b3a30;stroke:#2b3a30}@media (prefers-color-scheme:dark){path{fill:#ebeee7;stroke:#ebeee7}}</style>
+  <path d="M227 0 340 67 227 132 122 80V310L227 258 340 323 227 390 0 260V130Z" stroke-width="30" stroke-linejoin="round"/>
+</svg>

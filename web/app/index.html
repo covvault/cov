@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' http://127.0.0.1:8545 https://rpc.mainnet.chain.robinhood.com https://ethereum-rpc.publicnode.com https://mainnet.base.org https://arb1.arbitrum.io https://mainnet.optimism.io https://bsc-dataseed.bnbchain.org https://polygon.drpc.org; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ebeee7">
+<title>COV app</title>
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/inter-vf.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500&display=swap">
+<link rel="stylesheet" href="../cov.css">
+<link rel="stylesheet" href="app.css">
+<script type="module" src="app.js"></script>
+</head>
+<body class="app">
+<a class="skip" href="#screen">Skip to content</a>
+<header class="nav solid">
+  <div class="wrap nav-in">
+    <a class="brand" href="../" aria-label="COV home"><svg class="brand-mark" viewBox="-17 -17 374 424" aria-hidden="true" width="24" height="28"><path d="M227 0 340 67 227 132 122 80V310L227 258 340 323 227 390 0 260V130Z" fill="currentColor" stroke="currentColor" stroke-width="30" stroke-linejoin="round"/></svg>COV.<span class="tag mono">app</span></a>
+    <div class="nav-r">
+      <label class="netpick" id="netpick"><span class="dot" aria-hidden="true"></span><span class="sr">Network</span><select id="chain"></select></label>
+      <label class="netpick signer"><span class="sr">Wallet</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M16 12.5h2M3 10h18"/></svg><select id="signer"><option value="">Connect wallet</option></select></label>
+    </div>
+  </div>
+</header>
+
+<div class="wrap app-in">
+  <p class="app-intro">An inheritance vault whose owner key is post-quantum (ML-DSA-65). It stays shut while you check in, and opens for your heirs if you go silent past the period you set. Your key is made and used in this page; it never leaves it unencrypted.</p>
+  <div class="vaultbar" id="vaultbar" hidden></div>
+  <nav class="tabs" aria-label="App">
+    <div class="tabs-g"><span class="tiny">Owner</span>
+      <a href="#create">Create vault</a><a href="#open">Open vault</a><a href="#deposit">Deposit</a><a href="#ping">Ping</a><a href="#transfer">Transfer</a><a href="#settings">Heirs &amp; periods</a><a href="#rotate">Rotate key</a>
+    </div>
+    <div class="tabs-g"><span class="tiny">Heir</span><a href="#claim">Claim</a></div>
+    <div class="tabs-g"><span class="tiny">Tools</span><a href="#scan">Scan</a><a href="#docs">Docs</a></div>
+  </nav>
+  <main id="screen" class="screen" tabindex="-1"></main>
+  <p class="app-foot">No analytics, no server. Reads go to the selected network's RPC; Scan also asks public mainnet RPCs. Transactions go through the wallet you pick. <b>Not audited: keep amounts small.</b></p>
+</div>
+</body>
+</html>
