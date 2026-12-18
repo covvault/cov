@@ -1,7 +1,7 @@
 // COV landing: hero lattice field, a live ML-DSA-65 signing demo (real keys, in this page only), the "one kind of
 // lock" net, the exposure illustration, counters and small motions. The only import is the COV SDK.
 import { keygen, randomSeed, signDigest, verifyDigest, keccak, toHex } from '/sdk/src/index.js';
-import { CHAINS, VERIFIER_SHARED, LINKS, TOKEN_CA } from './config.js';
+import { LINKS, TOKEN_CA } from './config.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -13,12 +13,8 @@ const hexGroups = (u8, n = 64) => toHex(u8).slice(2, 2 + n).match(/.{1,4}/g).joi
 /* ── links, contract address, copy buttons (all from config.js) ────── */
 for (const a of $$('[data-soc]')) { const href = LINKS[a.dataset.soc]; if (href) a.href = href; } // icons stay visible; linked once set
 for (const a of $$('[data-link]')) { const href = LINKS[a.dataset.link]; if (href) { a.href = href; a.hidden = false; } }
+// Contract addresses are listed in the app's Docs only, so the home page shows no address but the token's.
 {
-  const factory = CHAINS[4663]?.factory;
-  $('#c-verifier').textContent = VERIFIER_SHARED;
-  if (factory) {
-    $('#c-factory').textContent = factory; $('[data-copy="c-factory"]').hidden = false;
-  }
   if (TOKEN_CA) { // the CA strip is the token's address, not the vault factory's
     $('#ca-addr').textContent = TOKEN_CA; $('#ca-copy').hidden = false; $('#ca-copy').dataset.text = TOKEN_CA;
     $('#ca-dot').classList.add('on');
