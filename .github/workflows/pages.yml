@@ -20,7 +20,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node --test sdk/test/
+      - run: node --test sdk/test/*.test.mjs
       - run: node web/dev/build.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
