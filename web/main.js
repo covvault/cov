@@ -1,7 +1,7 @@
 // COV landing: hero lattice field, a live ML-DSA-65 signing demo (real keys, in this page only), the "one kind of
 // lock" net, the exposure illustration, counters and small motions. The only import is the COV SDK.
 import { keygen, randomSeed, signDigest, verifyDigest, keccak, toHex } from '/sdk/src/index.js';
-import { CHAINS, VERIFIER_SHARED, LINKS } from './config.js';
+import { CHAINS, VERIFIER_SHARED, LINKS, TOKEN_CA } from './config.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -17,9 +17,11 @@ for (const a of $$('[data-link]')) { const href = LINKS[a.dataset.link]; if (hre
   const factory = CHAINS[4663]?.factory;
   $('#c-verifier').textContent = VERIFIER_SHARED;
   if (factory) {
-    $('#ca-addr').textContent = factory; $('#ca-copy').hidden = false; $('#ca-copy').dataset.text = factory;
-    $('#ca-dot').classList.add('on');
     $('#c-factory').textContent = factory; $('[data-copy="c-factory"]').hidden = false;
+  }
+  if (TOKEN_CA) { // the CA strip is the token's address, not the vault factory's
+    $('#ca-addr').textContent = TOKEN_CA; $('#ca-copy').hidden = false; $('#ca-copy').dataset.text = TOKEN_CA;
+    $('#ca-dot').classList.add('on');
   }
 }
 const copyLabel = (b, t) => { b.textContent = t; };
