@@ -59,7 +59,7 @@ export const SCAN_RPCS = [
 /** Gas limits sent with each transaction (measured in docs/GAS.md, plus margin). */
 export const GAS = { create: 16_000_000n, register: 15_000_000n, execute: 6_000_000n, startClaim: 300_000n, claim: 300_000n };
 
-export const LINKS = { github: null, x: null }; // [GITHUB LINK], [X LINK]: set when the owner provides them
+export const LINKS = { github: 'https://github.com/covvault/cov', x: 'https://x.com/covvaultrh' };
 
 /** Fills the local chain's factory from the dev server; resolves to the chain object (live: node reachable). */
 export async function loadLocal() {

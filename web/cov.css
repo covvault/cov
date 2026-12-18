@@ -840,7 +840,8 @@ h1 em, h2 em, h3 em, .quote em, .band h3 em { font-style: normal; color: var(--d
 /* ══ hero: placement after Vex (top bar with brand, section links and app button; copy on the left with eyebrow,
    three-line headline, lede and actions; contract bar and network strip centred under it), kept in the meridian
    look: paper, ink, Fraunces, and the engraved stagecoach video below, blended with multiply ══ */
-.vx-nav { position: relative; z-index: 3; background: var(--fg); color: var(--bg); }
+.vx-nav { position: sticky; top: 0; z-index: 50; background: var(--fg); color: var(--bg); }
+.lp [id] { scroll-margin-top: 84px; } /* anchors land below the sticky bar */
 .vx-nav__in { width: min(1360px, 100% - 64px); margin-inline: auto; padding: clamp(14px, 2.2vh, 22px) 56px; display: flex; align-items: center; gap: 40px; box-sizing: border-box; }
 .vx-brand { display: inline-flex; align-items: center; gap: 12px; color: var(--bg); text-decoration: none; font: 600 26px/1 var(--serif); font-variation-settings: "opsz" 72; letter-spacing: -.015em; }
 .vx-mark { width: auto; height: 32px; display: block; }
