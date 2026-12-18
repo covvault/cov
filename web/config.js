@@ -2,6 +2,8 @@
 // After a mainnet deploy, copy `factory` from chain/deployments/<chainId>.json into the entry below, and keep the
 // CSP connect-src of index.html and app/index.html equal to the `rpc` values here plus SCAN_RPCS.
 // The local entry's factory is read at runtime from /chain/deployments/31337.json (dev server only).
+// txGasCap: most gas one transaction may use (default 16,777,216, EIP-7825; Arbitrum-style chains allow 32M and
+// count L1 data as gas).
 export const CHAINS = {
   31337: {
     name: 'Local (anvil)', short: 'Local', rpc: 'http://127.0.0.1:8545', explorer: null, currency: 'ETH',
@@ -9,36 +11,36 @@ export const CHAINS = {
   },
   4663: {
     name: 'Robinhood Chain', short: 'Robinhood', rpc: 'https://rpc.mainnet.chain.robinhood.com', explorer: 'https://robinhoodchain.blockscout.com',
-    currency: 'ETH', mainnet: true, factory: null, // not deployed yet
+    currency: 'ETH', mainnet: true, txGasCap: 32_000_000n, factory: '0xECA2345d60f979Fb1c8238D6734ad19F14f27099', // deployed, checked on-chain
   },
   1: {
     name: 'Ethereum', short: 'Ethereum', rpc: 'https://ethereum-rpc.publicnode.com', explorer: 'https://etherscan.io',
-    currency: 'ETH', mainnet: true, factory: null, // not deployed yet
+    currency: 'ETH', mainnet: true, factory: '0xECA2345d60f979Fb1c8238D6734ad19F14f27099', // deployed, checked on-chain
   },
   8453: {
     name: 'Base', short: 'Base', rpc: 'https://mainnet.base.org', explorer: 'https://basescan.org',
-    currency: 'ETH', mainnet: true, factory: null, // not deployed yet
+    currency: 'ETH', mainnet: true, factory: '0xECA2345d60f979Fb1c8238D6734ad19F14f27099', // deployed, checked on-chain
   },
   42161: {
     name: 'Arbitrum One', short: 'Arbitrum', rpc: 'https://arb1.arbitrum.io/rpc', explorer: 'https://arbiscan.io',
-    currency: 'ETH', mainnet: true, factory: null, // not deployed yet
+    currency: 'ETH', mainnet: true, txGasCap: 32_000_000n, factory: '0xECA2345d60f979Fb1c8238D6734ad19F14f27099', // deployed, checked on-chain
   },
   10: {
     name: 'Optimism', short: 'Optimism', rpc: 'https://mainnet.optimism.io', explorer: 'https://optimistic.etherscan.io',
-    currency: 'ETH', mainnet: true, factory: null, // not deployed yet
+    currency: 'ETH', mainnet: true, factory: '0xECA2345d60f979Fb1c8238D6734ad19F14f27099', // deployed, checked on-chain
   },
   56: {
     name: 'BNB Chain', short: 'BNB', rpc: 'https://bsc-dataseed.bnbchain.org', explorer: 'https://bscscan.com',
-    currency: 'BNB', mainnet: true, factory: null, // not deployed yet
+    currency: 'BNB', mainnet: true, factory: '0xECA2345d60f979Fb1c8238D6734ad19F14f27099', // deployed, checked on-chain
   },
   137: {
     name: 'Polygon', short: 'Polygon', rpc: 'https://polygon.drpc.org', explorer: 'https://polygonscan.com',
-    currency: 'POL', mainnet: true, factory: null, // not deployed yet
+    currency: 'POL', mainnet: true, factory: '0xECA2345d60f979Fb1c8238D6734ad19F14f27099', // deployed, checked on-chain
   },
 };
 /** Order of the network menu (object keys that are numbers would otherwise sort by chain id). */
 export const CHAIN_ORDER = [4663, 1, 8453, 42161, 10, 56, 137, 31337];
-export const DEFAULT_CHAIN = 31337;
+export const DEFAULT_CHAIN = 4663;
 
 /** The ML-DSA-65 verifier COV shares with Vex on mainnets (no admin, permissionless registration). */
 export const VERIFIER_SHARED = '0x1Cebe732cDD9349A269ed90F22E0e03Fc6D79AdF';

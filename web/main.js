@@ -11,11 +11,10 @@ const enc = new TextEncoder();
 const hexGroups = (u8, n = 64) => toHex(u8).slice(2, 2 + n).match(/.{1,4}/g).join(' ');
 
 /* ── links, contract address, copy buttons (all from config.js) ────── */
+for (const a of $$('[data-soc]')) { const href = LINKS[a.dataset.soc]; if (href) a.href = href; } // icons stay visible; linked once set
 for (const a of $$('[data-link]')) { const href = LINKS[a.dataset.link]; if (href) { a.href = href; a.hidden = false; } }
 {
   const factory = CHAINS[4663]?.factory;
-  // 'Live on' only once the factory address is in config.js; until then the strip says the truth.
-  if (!factory) $('#live-k').textContent = 'Launching on';
   $('#c-verifier').textContent = VERIFIER_SHARED;
   if (factory) {
     $('#ca-addr').textContent = factory; $('#ca-copy').hidden = false; $('#ca-copy').dataset.text = factory;

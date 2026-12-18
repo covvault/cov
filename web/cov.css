@@ -850,8 +850,13 @@ h1 em, h2 em, h3 em, .quote em, .band h3 em { font-style: normal; color: var(--d
 .vx-links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .3s ease; }
 .vx-links a:hover, .vx-links a.on { opacity: 1; }
 .vx-links a:hover::after, .vx-links a:focus-visible::after, .vx-links a.on::after { transform: scaleX(1); }
-.vx-app { margin-left: auto; display: inline-flex; align-items: center; height: 36px; padding: 0 16px; border-radius: 999px; background: var(--bg); color: var(--fg); font: 500 13px/1 var(--mono); text-decoration: none; transition: background .2s; }
+.vx-app { display: inline-flex; align-items: center; height: 36px; padding: 0 16px; border-radius: 999px; background: var(--bg); color: var(--fg); font: 500 13px/1 var(--mono); text-decoration: none; transition: background .2s; }
 .vx-app:hover { background: #fff; }
+.vx-soc { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+.vx-ic { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 999px; color: var(--bg); opacity: .85; transition: opacity .2s, background .2s; }
+.vx-ic svg { width: 18px; height: 18px; }
+.vx-ic[href]:hover, .vx-ic[href]:focus-visible { opacity: 1; background: rgba(235, 238, 231, .12); }
+.vx-ic:not([href]) { cursor: default; }
 .vx-nav a:focus-visible { outline: 2px solid var(--bg); outline-offset: 4px; border-radius: 2px; }
 
 .mh { position: relative; display: flex; flex-direction: column; overflow: hidden; background: var(--bg); isolation: isolate; color: var(--fg); }

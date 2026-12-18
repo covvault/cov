@@ -72,7 +72,8 @@ async function refreshSigners() {
   const cur = current();
   signerSel.replaceChildren(el('option', { value: '', text: cur.account ? short(cur.account) : narrow ? 'Wallet' : 'Connect wallet' }),
     ...list.map((s) => el('option', { value: s.id, text: s.name })),
-    cur.account ? el('option', { value: '__off', text: 'Disconnect' }) : null);
+    ...(list.length ? [] : [el('option', { value: '__none', disabled: true, text: 'No wallet found: install one (MetaMask, OKX, Rabby…)' })]),
+    ...(cur.account ? [el('option', { value: '__off', text: 'Disconnect' })] : []));
   signerSel.value = '';
   $('#netpick').classList.toggle('off', !!needChain());
 }
@@ -372,7 +373,7 @@ SCREENS.deposit = (S) => {
 SCREENS.ping = async (S) => {
   S.append(header('Ping: <em>I am still here.</em>', 'A signed action that does nothing except prove you are alive. It resets the inactivity clock and cancels a running claim.'));
   if (!state.session) return needSession(S);
-  const v = state.session.v ?? await readCovenant(chain().rpc, state.session.vault);
+  const v = state.session.v = await readCovenant(chain().rpc, state.session.vault); // fresh: an heir may have started a claim
   const now = await chainNow();
   S.append(el('div', { class: 'grid2' },
     el('div', { class: 'card box' }, el('h2', { text: v.state === 'Claiming' ? 'Cancel the claim' : 'Check in' }),
@@ -405,7 +406,7 @@ SCREENS.transfer = async (S) => {
 SCREENS.settings = async (S) => {
   S.append(header('Heirs <em>and periods.</em>', 'Change who inherits, their shares, or how long you may stay silent. Each change is a signed owner action.'));
   if (!state.session) return needSession(S);
-  const v = state.session.v ?? await readCovenant(chain().rpc, state.session.vault);
+  const v = state.session.v = await readCovenant(chain().rpc, state.session.vault);
   let hOk = true, pOk = true, hv, pv;
   const he = heirsEditor(v.heirs.map((h) => ({ addr: h.address, pct: String(h.bps / 100) })), (ok, val) => { hOk = ok; hv = val; });
   const pe = periodsEditor(Number(v.inactivity / DAY), Number(v.grace / DAY), (ok, val) => { pOk = ok; pv = val; });
@@ -462,6 +463,7 @@ SCREENS.claim = async (S) => {
     try {
       if (!isAddr(a) || !(await isCovenant(state.chainId, a))) throw new Error('Not a COV vault on this network.');
       const v = await readCovenant(chain().rpc, a), now = await chainNow();
+      if (state.session?.vault?.toLowerCase() === a.toLowerCase()) renderBar(); // keep the owner's bar in step
       const me = current().account;
       const mine = me && v.heirs.find((h) => h.address.toLowerCase() === me.toLowerCase());
       const parts = [vaultFacts(v, now)];

@@ -95,6 +95,19 @@ export async function send(chainId, { to, data = '0x', value = 0n, gas }, onStep
   const tx = { from: S.account, to, data: typeof data === 'string' ? data : toHex(data), value: '0x' + BigInt(value).toString(16), ...(gas ? { gas: '0x' + BigInt(gas).toString(16) } : {}) };
   onStep('Checking that it will succeed…');
   try { await rpc(c.rpc, 'eth_call', [tx, 'latest']); } catch (e) { throw new Error(explain(e)); }
+  // The fixed limit covers execution; the chain's own estimate adds what it charges on top (Arbitrum-style chains
+  // count L1 data as gas, and that rises with L1 fees). Use the larger, plus 10%, within the chain's per-tx cap.
+  if (gas) {
+    const { gas: _, ...probe } = tx;
+    let est = 0n;
+    try { est = BigInt(await rpc(c.rpc, 'eth_estimateGas', [probe, 'latest'])); } catch { /* keep the fixed limit */ }
+    let g = BigInt(gas);
+    if (est + est / 10n > g) g = est + est / 10n;
+    const cap = c.txGasCap ?? 16_777_216n; // EIP-7825
+    if (g > cap) g = cap;
+    if (est > g) throw new Error(`This transaction needs about ${est} gas, more than ${c.name} allows in one transaction right now. Try again later.`);
+    tx.gas = '0x' + g.toString(16);
+  }
   let hash;
   if (S.id.startsWith('anvil:')) {
     onStep('Sending from the anvil test account…');
