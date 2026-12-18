@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>COV · admin</title>
+<style>
+@font-face { font-family: 'Inter'; src: url(/fonts/inter-vf.woff2) format('woff2'); font-weight: 100 900; }
+@font-face { font-family: 'JetBrains Mono'; src: url(/fonts/jetbrains-mono.woff2) format('woff2'); }
+@font-face { font-family: 'Instrument Serif'; src: url(/fonts/instrument-serif.woff2) format('woff2'); }
+@font-face { font-family: 'Instrument Serif'; font-style: italic; src: url(/fonts/instrument-serif-italic.woff2) format('woff2'); }
+:root { --bg: #ebeee7; --fg: #2b3a30; --dim: #6b746c; --line: rgba(43,58,48,.16); --line2: rgba(43,58,48,.3); --ok: #2f6b45; --warn: #9a4a32; --card: #f4f6f1; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.55 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+.bar { background: var(--fg); color: var(--bg); }
+.bar .in { max-width: 760px; margin: 0 auto; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; }
+.brand { display: flex; align-items: center; gap: 10px; font: 600 20px/1 'Inter', sans-serif; letter-spacing: -.01em; color: inherit; text-decoration: none; }
+.brand svg { height: 22px; }
+.mono { font: 500 12px/1.4 'JetBrains Mono', monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
+.bar .mono { color: rgba(235,238,231,.7); }
+main { max-width: 760px; margin: 0 auto; padding: 48px 24px 80px; }
+h1 { margin: 6px 0 8px; font: 400 52px/1.05 'Instrument Serif', serif; letter-spacing: -.01em; }
+h1 em { color: var(--ok); }
+.lede { color: var(--dim); margin: 0 0 32px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; margin-bottom: 20px; }
+.card h2 { margin: 0 0 14px; font: 600 17px/1.2 'Inter', sans-serif; }
+.now { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.addr { font: 500 15px/1.4 'JetBrains Mono', monospace; word-break: break-all; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--line2); flex: none; }
+.dot.on { background: #2f8f5b; box-shadow: 0 0 0 4px rgba(47,143,91,.18); }
+label { display: block; margin-bottom: 8px; }
+input { width: 100%; height: 48px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line2); background: var(--bg); color: var(--fg); font: 500 15px 'JetBrains Mono', monospace; }
+input:focus-visible, button:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+button { min-height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid transparent; font: 500 15px 'Inter', sans-serif; cursor: pointer; transition: transform .15s, background .2s; }
+button:active { transform: scale(.97); }
+button[disabled] { opacity: .4; cursor: not-allowed; transform: none; }
+.light { background: var(--fg); color: var(--bg); }
+.dark { background: rgba(43,58,48,.05); border-color: var(--line); color: var(--fg); }
+.danger { background: transparent; border-color: rgba(154,74,50,.4); color: var(--warn); }
+.info { margin-top: 16px; display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; font-size: 15px; }
+.info dt { color: var(--dim); } .info dd { margin: 0; font-family: 'JetBrains Mono', monospace; }
+.msg { margin-top: 14px; padding: 12px 14px; border-radius: 10px; font-size: 15px; }
+.msg.ok { background: rgba(47,107,69,.1); color: var(--ok); }
+.msg.warn { background: rgba(154,74,50,.1); color: var(--warn); }
+.msg:empty { display: none; }
+.hist { list-style: none; margin: 0; padding: 0; font-size: 14px; }
+.hist li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.hist li:last-child { border: 0; }
+.hist .addr { font-size: 13px; }
+a { color: var(--ok); }
+</style>
+</head>
+<body>
+<div class="bar"><div class="in">
+  <a class="brand" href="/"><svg viewBox="-17 -17 374 424" aria-hidden="true"><path d="M227 0 340 67 227 132 122 80V310L227 258 340 323 227 390 0 260V130Z" fill="currentColor" stroke="currentColor" stroke-width="30" stroke-linejoin="round"/></svg>COV</a>
+  <span class="mono">Admin</span>
+</div></div>
+<main>
+  <span class="mono">Token · Robinhood Chain</span>
+  <h1>CA <em>token</em> di web</h1>
+  <p class="lede">Alamat yang kamu publish di sini langsung tampil di strip CA halaman utama covvault.xyz. Kosongkan untuk kembali ke "coming soon".</p>
+
+  <section class="card">
+    <h2>Yang tampil sekarang</h2>
+    <div class="now"><span class="dot" id="nowDot"></span><span class="addr" id="nowCa">memuat…</span></div>
+    <div class="mono" id="nowAt" style="margin-top:8px"></div>
+  </section>
+
+  <section class="card">
+    <h2>Pasang CA baru</h2>
+    <label class="mono" for="ca">Alamat kontrak token</label>
+    <input id="ca" placeholder="0x…" autocomplete="off" spellcheck="false" maxlength="42">
+    <div class="row"><button class="dark" id="check" type="button">Cek di Robinhood Chain</button></div>
+    <dl class="info" id="info" hidden></dl>
+    <div class="msg" id="checkMsg" role="status"></div>
+    <div class="row"><button class="light" id="publish" type="button" disabled>Publish ke web</button></div>
+    <div class="msg" id="pubMsg" role="status"></div>
+  </section>
+
+  <section class="card">
+    <h2>Kembalikan ke "coming soon"</h2>
+    <p style="margin:0;color:var(--dim)">Menghapus CA dari halaman utama.</p>
+    <div class="row"><button class="danger" id="clear" type="button">Hapus CA dari web</button></div>
+    <div class="msg" id="clearMsg" role="status"></div>
+  </section>
+
+  <section class="card">
+    <h2>Riwayat</h2>
+    <ul class="hist" id="hist"><li><span style="color:var(--dim)">Belum ada perubahan.</span></li></ul>
+  </section>
+</main>
+<script src="/admin/admin.js"></script>
+</body>
+</html>

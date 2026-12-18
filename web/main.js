@@ -14,11 +14,15 @@ const hexGroups = (u8, n = 64) => toHex(u8).slice(2, 2 + n).match(/.{1,4}/g).joi
 for (const a of $$('[data-soc]')) { const href = LINKS[a.dataset.soc]; if (href) a.href = href; } // icons stay visible; linked once set
 for (const a of $$('[data-link]')) { const href = LINKS[a.dataset.link]; if (href) { a.href = href; a.hidden = false; } }
 // Contract addresses are listed in the app's Docs only, so the home page shows no address but the token's.
+// The CA comes from config.js or, failing that, from token.json, which the site's admin page writes on the server.
 {
-  if (TOKEN_CA) { // the CA strip is the token's address, not the vault factory's
-    $('#ca-addr').textContent = TOKEN_CA; $('#ca-copy').hidden = false; $('#ca-copy').dataset.text = TOKEN_CA;
+  const showCa = (ca) => { // the CA strip is the token's address, not the vault factory's
+    if (!/^0x[0-9a-fA-F]{40}$/.test(ca ?? '')) return;
+    $('#ca-addr').textContent = ca; $('#ca-copy').hidden = false; $('#ca-copy').dataset.text = ca;
     $('#ca-dot').classList.add('on');
-  }
+  };
+  if (TOKEN_CA) showCa(TOKEN_CA);
+  else fetch('token.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).then((j) => showCa(j?.ca)).catch(() => {});
 }
 const copyLabel = (b, t) => { b.textContent = t; };
 for (const b of $$('button.copy, button.mh__copybtn')) {

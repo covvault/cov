@@ -59,7 +59,8 @@ export const SCAN_RPCS = [
 /** Gas limits sent with each transaction (measured in docs/GAS.md, plus margin). */
 export const GAS = { create: 16_000_000n, register: 15_000_000n, execute: 6_000_000n, startClaim: 300_000n, claim: 300_000n };
 
-/** The token's contract address, shown in the CA strip of the home page. null shows "coming soon". */
+/** The token's contract address, shown in the CA strip of the home page. null: the page reads token.json (written by
+ *  the admin page on covvault.xyz), and shows "coming soon" without one. */
 export const TOKEN_CA = null;
 export const LINKS = { github: 'https://github.com/covvault/cov', x: 'https://x.com/covvaultrh' };
 

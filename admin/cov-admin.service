@@ -1,0 +1,20 @@
+# systemd unit for the COV admin (admin/server.mjs), installed as /etc/systemd/system/cov-admin.service.
+[Unit]
+Description=COV admin: sets the token CA on covvault.xyz (127.0.0.1:4391, behind nginx basic auth)
+After=network-online.target
+
+[Service]
+User=covadmin
+Group=covadmin
+WorkingDirectory=/opt/cov-admin
+Environment=PORT=4391 TOKEN_FILE=/var/www/covvault.xyz/token.json LOG_FILE=/opt/cov-admin/data/history.log
+ExecStart=/usr/bin/node /opt/cov-admin/server.mjs
+Restart=on-failure
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/var/www/covvault.xyz/token.json /opt/cov-admin/data
+
+[Install]
+WantedBy=multi-user.target
